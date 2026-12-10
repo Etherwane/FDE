@@ -70,6 +70,9 @@ W5 Agent/FC ───────┘        └→ 前端：标准库 / Streamli
 
 `GET /` → 200（7996 字节），`/api/ask` 四类问题全部正确返回 trace + sources。
 
+Streamlit 版（streamlit 1.68.0）另测：`/_stcore/health` → 200、`/` → 200，
+`SOPAgent.ask()` 三类问题（链式/溯源/越界）均返回正确 trace + sources，页面无报错。
+
 ## 💡 核心设计
 
 1. **单一入口**：`SOPAgent.ask()` 返回 answer + trace + sources + tools
@@ -86,8 +89,8 @@ W5 Agent/FC ───────┘        └→ 前端：标准库 / Streamli
 
 - [x] `sop_agent.py` —— 整合引擎，复用 W5 Agent，一个 ask() 入口
 - [x] `server.py` + `index.html` —— 标准库 Web 界面，端到端实测通过
-- [x] `app_streamlit.py` —— 框架版界面（待 streamlit 装好验证）
+- [x] `app_streamlit.py` —— 框架版界面（streamlit 1.68.0 实跑通过）
 - [x] `notes/W6学习笔记.md` —— 集成方法 + 双界面对比 + 生产边界
 - [x] `notes/演示视频脚本.md` —— 3 分钟分镜 + 30 秒电梯演讲
-- [ ] Streamlit 版实跑验证（后台安装中）
-- [ ] GitHub 推送（网络待恢复）
+- [x] Streamlit 版实跑验证 —— `/_stcore/health` 200、`/` 200，三类问题链路正确
+- [x] GitHub 推送 —— 远程 `Etherwane/FDE` 同步至 `9e08640`
