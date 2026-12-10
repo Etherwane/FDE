@@ -80,10 +80,13 @@ def load_pdf(path: Path) -> Document:
     未安装时抛出明确异常，由调用方降级处理。
     """
     try:
-        import fitz  # PyMuPDF
-    except ImportError as e:
-        raise RuntimeError("需要 PyMuPDF：pip install pymupdf") from e
-    doc = fitz.open(path)
+        import pymupdf  # PyMuPDF 2.x 推荐写法
+    except ImportError:
+        try:
+            import fitz as pymupdf  # 兼容 PyMuPDF 1.x 旧版
+        except ImportError as e:
+            raise RuntimeError("需要 PyMuPDF：pip install pymupdf") from e
+    doc = pymupdf.open(path)
     text = "\n".join(page.get_text() for page in doc)
     return Document(
         text=text,
