@@ -45,7 +45,8 @@ python smart_chunker.py
 ## ✅ 本周交付物清单
 
 - [x] `generate_docs.py` —— 生成 3 份脱敏电商文档（TXT/MD/XLSX）
-- [x] `document_loader.py` —— 统一读取器，PDF/Excel/TXT/CSV/MD 五种格式，带来源元数据
+- [x] `document_loader.py` —— 统一读取器，PDF/Excel/TXT/CSV/MD 五种格式，带来源元数据（PDF 已用 PyMuPDF 2.2 实测中文提取正常）
+- [x] `docs/退货政策补充条款.pdf` —— 真实中文 PDF 测试素材（补测用）
 - [x] `chunking.py` —— 固定长度/按标题/语义三种切分策略，已跑通生成 82 个 chunk
 - [x] `smart_chunker.py` —— 按文档特征自动选策略，3 份文档全部匹配正确
 - [x] `W3学习笔记.md` —— 逐步骤原理 + 三种策略实测对比表
