@@ -2,13 +2,13 @@
 # FDE 必须会：客户的系统环境千奇百怪，容器是"一次构建、到处运行"的答案
 
 # 阶段1：构建环境
-FROM python:3.13-slim AS builder
+FROM docker.m.daocloud.io/library/python:3.13-slim AS builder
 WORKDIR /app
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
 # 阶段2：运行环境（更小巧，不含构建工具）
-FROM python:3.13-slim
+FROM docker.m.daocloud.io/library/python:3.13-slim
 WORKDIR /app
 
 # 复制依赖（从 builder 阶段）

@@ -39,10 +39,13 @@ python -m uvicorn main:app --host 0.0.0.0 --port 8001   # 终端1启动
 python test_api_fastapi.py                              # 终端2测试
 # 打开 http://127.0.0.1:8001/docs 看自动生成的 Swagger 文档
 
-# 3. Docker（需要在有 Docker 的机器上）
+# 3. Docker（已在 Kali 虚拟机实测通过 ✅）
 docker build -t order-api .
-docker run -d -p 8000:8000 order-api
+docker run -d --name order-api-test -p 8000:8000 order-api
 curl http://localhost:8000/health
+
+# 国内网络：Dockerfile 的 FROM 已指向 daocloud 镜像源
+# 若用官方源遇到 403/超时，可换：docker.1ms.run / hub.rat.dev
 ```
 
 ## ✅ 本周交付物清单
@@ -50,13 +53,13 @@ curl http://localhost:8000/health
 - [x] `api_std.py` —— 标准库 REST API，3 个接口 + 404 边界，已跑通
 - [x] `test_api_std.py` —— 4 个测试用例全部通过
 - [x] `main.py` —— FastAPI 版（类型校验 + 自动文档）
-- [x] `Dockerfile` —— 多阶段构建 + 健康检查（静态检查通过：2阶段/COPY文件齐全/路径正确）
+- [x] `Dockerfile` —— 多阶段构建 + 健康检查（**已在 Kali 虚拟机 build/run 实测通过**）
 - [x] `git练习手册.md` —— commit/branch/merge/PR 完整流程
-- [x] **Git 实操完成** —— 2 次提交 + 分支创建/合并/删除，仓库在工作目录
+- [x] **Git 实操完成** —— 3 次提交 + 分支创建/合并/删除，已 push 到 GitHub
 - [x] FastAPI 版跑通（fastapi 0.166.0 + uvicorn 0.56.0，5/5 测试通过，含 422 参数校验）
 - [x] Swagger 自动文档 `/docs` 可用
-- [ ] Docker build/run（本机无 Docker，需在有 Docker 的环境验证）
-- [ ] push 到 GitHub（需你提供仓库地址）
+- [x] **Docker 实测通过** —— Kali Docker 29.5.3，镜像 240MB，容器健康，4 接口全对（含 404 边界）
+- [x] push 到 GitHub（https://github.com/Etherwane/FDE）
 
 ## 🎯 验收标准
 
