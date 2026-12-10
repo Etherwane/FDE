@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>电商 SOP 智能体 · FDE 作品集 Demo</title>
+<style>
+  :root {
+    --bg: #0f1117; --panel: #1a1d27; --border: #2a2e3d;
+    --text: #e4e6ed; --muted: #8b90a3; --accent: #5b8cff;
+    --ok: #34d399; --err: #f87171; --think: #a78bfa;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, "Microsoft YaHei", sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 32px 20px 120px; }
+
+  header { text-align: center; margin-bottom: 28px; }
+  header h1 { font-size: 26px; font-weight: 700; }
+  header h1 span { color: var(--accent); }
+  header p { color: var(--muted); font-size: 13px; margin-top: 8px; }
+  .badges { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 14px; }
+  .badge { background: var(--panel); border: 1px solid var(--border); border-radius: 20px; padding: 5px 12px; font-size: 12px; color: var(--muted); }
+
+  .examples { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
+  .examples button { background: var(--panel); border: 1px solid var(--border); color: var(--text); border-radius: 8px; padding: 8px 12px; font-size: 13px; cursor: pointer; transition: 0.15s; }
+  .examples button:hover { border-color: var(--accent); color: var(--accent); }
+
+  .chat { display: flex; flex-direction: column; gap: 18px; }
+  .msg { display: flex; gap: 12px; align-items: flex-start; }
+  .msg .avatar { width: 32px; height: 32px; border-radius: 8px; flex-shrink: 0; display: grid; place-items: center; font-size: 14px; font-weight: 700; }
+  .msg.user .avatar { background: var(--accent); color: #fff; }
+  .msg.bot .avatar { background: #2d3355; color: var(--accent); }
+  .msg .body { flex: 1; min-width: 0; }
+  .msg.user .bubble { background: var(--panel); border: 1px solid var(--border); }
+  .bubble { padding: 12px 16px; border-radius: 10px; line-height: 1.7; font-size: 14px; white-space: pre-wrap; word-break: break-word; }
+
+  .trace { margin-top: 8px; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: #141720; }
+  .trace summary { cursor: pointer; padding: 10px 14px; font-size: 12px; color: var(--muted); list-style: none; display: flex; align-items: center; gap: 8px; }
+  .trace summary::-webkit-details-marker { display: none; }
+  .trace summary::before { content: "▸"; transition: 0.2s; }
+  .trace[open] summary::before { transform: rotate(90deg); }
+  .trace .steps { padding: 4px 14px 12px; }
+  .step { display: flex; gap: 8px; padding: 6px 0; font-size: 12px; border-left: 2px solid var(--border); padding-left: 10px; margin: 4px 0; }
+  .step.think { border-color: var(--think); } .step.think .tag { color: var(--think); }
+  .step.action { border-color: var(--accent); } .step.action .tag { color: var(--accent); }
+  .step.observe { border-color: var(--ok); } .step.observe .tag { color: var(--ok); }
+  .step.observe.fail { border-color: var(--err); } .step.observe.fail .tag { color: var(--err); }
+  .step .tag { font-weight: 700; width: 44px; flex-shrink: 0; }
+  .step .txt { color: var(--muted); word-break: break-word; }
+
+  .sources { margin-top: 8px; font-size: 12px; color: var(--muted); }
+  .src-chip { display: inline-block; background: #1e3a2f; color: var(--ok); border-radius: 6px; padding: 3px 8px; margin-right: 6px; margin-top: 4px; }
+
+  .composer { position: fixed; bottom: 0; left: 0; right: 0; background: linear-gradient(transparent, var(--bg) 20%); padding: 20px; }
+  .composer form { max-width: 820px; margin: 0 auto; display: flex; gap: 10px; background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 8px; }
+  .composer input { flex: 1; background: none; border: none; outline: none; color: var(--text); font-size: 14px; padding: 8px; }
+  .composer button { background: var(--accent); color: #fff; border: none; border-radius: 8px; padding: 10px 20px; font-size: 14px; cursor: pointer; }
+  .composer button:disabled { opacity: 0.5; cursor: not-allowed; }
+  .typing { color: var(--muted); font-size: 13px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>🛒 电商 <span>SOP 智能体</span></h1>
+    <p>FDE 作品集 · W1-W5 集成 Demo · ReAct Agent + Function Calling + 语义检索</p>
+    <div class="badges" id="badges"></div>
+  </header>
+
+  <div class="examples" id="examples"></div>
+  <div class="chat" id="chat">
+    <div class="msg bot"><div class="avatar">AI</div><div class="body"><div class="bubble">你好！我是电商业务助手。可以帮你查订单、查物流、查售后政策。试试下面的示例问题 👇</div></div></div>
+  </div>
+</div>
+
+<div class="composer">
+  <form id="form">
+    <input id="input" autocomplete="off" placeholder="输入问题，如：C001 的订单到哪了" />
+    <button id="send" type="submit">发送</button>
+  </form>
+</div>
+
+<script>
+const chat = document.getElementById('chat');
+const form = document.getElementById('form');
+const input = document.getElementById('input');
+const send = document.getElementById('send');
+
+// 加载能力清单 → 渲染徽章和示例按钮
+fetch('/api/capabilities').then(r => r.json()).then(cap => {
+  document.getElementById('badges').innerHTML =
+    cap.features.map(f => `<span class="badge">✓ ${f}</span>`).join('');
+  document.getElementById('examples').innerHTML =
+    cap.tools.map(t => `<button data-q="${t.example}">${t.example}</button>`).join('') +
+    `<button data-q="今天天气怎么样">今天天气怎么样（越界测试）</button>`;
+  document.querySelectorAll('.examples button').forEach(b => {
+    b.onclick = () => { input.value = b.dataset.q; form.requestSubmit(); };
+  });
+});
+
+function addUser(text) {
+  chat.insertAdjacentHTML('beforeend',
+    `<div class="msg user"><div class="avatar">我</div><div class="body"><div class="bubble">${esc(text)}</div></div></div>`);
+}
+function addBotLoading() {
+  const el = document.createElement('div');
+  el.className = 'msg bot';
+  el.innerHTML = `<div class="avatar">AI</div><div class="body"><div class="bubble typing">🤔 思考中…</div></div>`;
+  chat.appendChild(el);
+  return el;
+}
+function esc(s) { return s.replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])); }
+
+function renderAnswer(el, data) {
+  if (data.error) { el.querySelector('.bubble').textContent = '❌ ' + data.error; return; }
+  let steps = data.trace.map(s => {
+    const fail = s.type === 'observe' && s.success === false;
+    return `<div class="step ${s.type}${fail ? ' fail' : ''}"><span class="tag">${({think:'思考',action:'行动',observe:'观察'})[s.type]}</span><span class="txt">${esc(s.text)}</span></div>`;
+  }).join('');
+  let sources = data.sources.length
+    ? `<div class="sources">📚 来源：${data.sources.map(s => `<span class="src-chip">${esc(s)}</span>`).join('')}</div>` : '';
+  const tools = data.tools.length ? `用了 ${data.tools.length} 个工具` : '未调用工具';
+  el.innerHTML = `<div class="avatar">AI</div><div class="body">
+    <div class="bubble">${esc(data.answer)}</div>
+    <details class="trace"><summary>🔍 查看决策链路（${data.iterations} 轮 · ${tools}）</summary><div class="steps">${steps}</div></details>
+    ${sources}
+  </div>`;
+  chat.scrollTop = chat.scrollHeight;
+}
+
+form.onsubmit = async e => {
+  e.preventDefault();
+  const q = input.value.trim();
+  if (!q) return;
+  addUser(q); input.value = ''; send.disabled = true;
+  const loading = addBotLoading();
+  chat.scrollTop = chat.scrollHeight;
+  try {
+    const r = await fetch('/api/ask', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({question:q})});
+    renderAnswer(loading, await r.json());
+  } catch (err) {
+    loading.querySelector('.bubble').textContent = '❌ 请求失败：' + err;
+  } finally { send.disabled = false; }
+};
+</script>
+</body>
+</html>
