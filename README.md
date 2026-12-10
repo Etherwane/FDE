@@ -15,7 +15,7 @@ FDE（Forward Deployed Engineer，前沿部署工程师）——把 AI 能力落
 | [W1](W1/README.md) | Python 数据清洗 + SQL + RFM | ✅ 完成 | 清洗脚本、SQL 五道题、RFM 分层结果 |
 | [W2](W2/README.md) | API + Git + Docker | ✅ 完成 | REST API（标准库+FastAPI）、Dockerfile、Git 实操 |
 | [W3](W3/README.md) | RAG 第一步（文档处理+切分） | ✅ 完成 | 三策略对比、智能选择器、82个chunk |
-| W4 | RAG 链路串联 + Prompt | ⏳ 计划中 | — |
+| [W4](W4/README.md) | LSA语义向量检索（替换bigram） | ✅ 完成 | LSA向量化器、检索器、eval对比(92% vs 75%) |
 | W5 | Agent 基础 + Function Calling | ⏳ 计划中 | — |
 | W6 | 项目1 MVP（电商SOP智能体） | ⏳ 计划中 | — |
 | W7 | 多轮对话 + 工具实战 | ⏳ 计划中 | — |
@@ -38,4 +38,4 @@ Python · pandas · sqlite3 · FastAPI · Docker · Git ·（后续：RAG / Agen
 
 ---
 
-*最后更新：2026-12-10（W3 完成）*
+*最后更新：2026-12-10（W4 完成）*
