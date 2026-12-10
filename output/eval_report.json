@@ -1,0 +1,118 @@
+{
+  "summary": {
+    "bigram_top1": "9/12",
+    "bigram_top3": "11/12",
+    "lsa_top1": "11/12",
+    "lsa_top3": "11/12"
+  },
+  "details": [
+    {
+      "question": "退货运费谁承担",
+      "type": "字面相近",
+      "keyword": "运费承担",
+      "bigram_top1": false,
+      "bigram_top3": false,
+      "lsa_top1": true,
+      "lsa_top3": true
+    },
+    {
+      "question": "质量问题退款多久到账",
+      "type": "字面相近",
+      "keyword": "退款",
+      "bigram_top1": true,
+      "bigram_top3": true,
+      "lsa_top1": true,
+      "lsa_top3": true
+    },
+    {
+      "question": "生鲜坏了能退吗",
+      "type": "字面相近",
+      "keyword": "生鲜",
+      "bigram_top1": true,
+      "bigram_top3": true,
+      "lsa_top1": true,
+      "lsa_top3": true
+    },
+    {
+      "question": "满减活动怎么算",
+      "type": "字面相近",
+      "keyword": "满300减50",
+      "bigram_top1": false,
+      "bigram_top3": true,
+      "lsa_top1": true,
+      "lsa_top3": true
+    },
+    {
+      "question": "七天无理由退货条件",
+      "type": "字面相近",
+      "keyword": "七天无理由",
+      "bigram_top1": true,
+      "bigram_top3": true,
+      "lsa_top1": true,
+      "lsa_top3": true
+    },
+    {
+      "question": "换货运费谁出",
+      "type": "字面相近",
+      "keyword": "换货运费",
+      "bigram_top1": false,
+      "bigram_top3": true,
+      "lsa_top1": true,
+      "lsa_top3": true
+    },
+    {
+      "question": "物流丢件怎么办",
+      "type": "字面相近",
+      "keyword": "丢件",
+      "bigram_top1": true,
+      "bigram_top3": true,
+      "lsa_top1": true,
+      "lsa_top3": true
+    },
+    {
+      "question": "钱多久能退回账户",
+      "type": "语义改写",
+      "keyword": "退款",
+      "bigram_top1": true,
+      "bigram_top3": true,
+      "lsa_top1": true,
+      "lsa_top3": true
+    },
+    {
+      "question": "买贵了能退差价吗",
+      "type": "语义改写",
+      "keyword": "退款",
+      "bigram_top1": true,
+      "bigram_top3": true,
+      "lsa_top1": true,
+      "lsa_top3": true
+    },
+    {
+      "question": "优惠券抵扣的部分退现金吗",
+      "type": "语义改写",
+      "keyword": "优惠券",
+      "bigram_top1": true,
+      "bigram_top3": true,
+      "lsa_top1": true,
+      "lsa_top3": true
+    },
+    {
+      "question": "商品坏了卖家负责运费吗",
+      "type": "语义改写",
+      "keyword": "质量问题退货",
+      "bigram_top1": true,
+      "bigram_top3": true,
+      "lsa_top1": false,
+      "lsa_top3": false
+    },
+    {
+      "question": "收货七天之内不满意",
+      "type": "语义改写",
+      "keyword": "七天无理由退货",
+      "bigram_top1": true,
+      "bigram_top3": true,
+      "lsa_top1": true,
+      "lsa_top3": true
+    }
+  ]
+}
