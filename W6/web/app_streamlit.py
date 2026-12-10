@@ -45,7 +45,10 @@ with st.sidebar:
     examples = [t["example"] for t in cap["tools"]] + ["今天天气怎么样（越界测试）"]
     for ex in examples:
         if st.button(ex, use_container_width=True):
-            st.session_state["prefill"] = ex.replace("（越界测试）", "")
+            # 点击即问：存入待处理队列，下方主逻辑直接当本轮提问处理。
+            # 不用 chat_input(value=...) 预填——该参数 Streamlit 从未支持，
+            # 且预填后仍需用户再按一次回车，多一步。
+            st.session_state["pending_question"] = ex.replace("（越界测试）", "")
 
 # 对话历史
 if "messages" not in st.session_state:
@@ -62,8 +65,10 @@ for msg in st.session_state.messages:
                 if msg.get("sources"):
                     st.caption("📚 来源：" + "、".join(msg["sources"]))
 
-q = st.chat_input("输入问题，如：C001 的订单到哪了",
-                  value=st.session_state.pop("prefill", ""))
+# 优先处理示例按钮点击（pending_question），否则读聊天输入框。
+# chat_input 不支持 value 预填，所以走"点击即问"而非"预填再回车"。
+pending = st.session_state.pop("pending_question", None)
+q = pending or st.chat_input("输入问题，如：C001 的订单到哪了")
 if q:
     st.session_state.messages.append({"role": "user", "content": q})
     with st.chat_message("user"):
