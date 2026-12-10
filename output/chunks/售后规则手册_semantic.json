@@ -1,0 +1,227 @@
+[
+  {
+    "text": "电商售后规则手册（内部版 v2.3）\n适用店铺：示例旗舰店 / 示例专营店\n生效日期：2026-01-01\n脱敏说明：本文档为教学模拟，规则为虚构示例",
+    "chunk_id": "售后规则手册.txt-semantic-000",
+    "source": "售后规则手册.txt",
+    "strategy": "semantic",
+    "meta": {
+      "paragraph_count": 1
+    }
+  },
+  {
+    "text": "一、退货政策\n1. 七天无理由退货\n自签收之日起7天内，商品保持完好、不影响二次销售的，可申请无理由退货。",
+    "chunk_id": "售后规则手册.txt-semantic-001",
+    "source": "售后规则手册.txt",
+    "strategy": "semantic",
+    "meta": {
+      "paragraph_count": 1
+    }
+  },
+  {
+    "text": "运费承担：买家承担的退货运费由买家自行支付；若商品存在质量问题，运费由卖家承担。",
+    "chunk_id": "售后规则手册.txt-semantic-002",
+    "source": "售后规则手册.txt",
+    "strategy": "semantic",
+    "meta": {
+      "paragraph_count": 1
+    }
+  },
+  {
+    "text": "例外商品：定制类商品、生鲜类商品、拆封的个人护理类商品不支持无理由退货。",
+    "chunk_id": "售后规则手册.txt-semantic-003",
+    "source": "售后规则手册.txt",
+    "strategy": "semantic",
+    "meta": {
+      "paragraph_count": 1
+    }
+  },
+  {
+    "text": "操作流程：买家在订单页面申请退货 → 填写退货原因 → 上传商品照片 → 客服审核 → 买家寄回 → 仓库验收 → 退款。",
+    "chunk_id": "售后规则手册.txt-semantic-004",
+    "source": "售后规则手册.txt",
+    "strategy": "semantic",
+    "meta": {
+      "paragraph_count": 1
+    }
+  },
+  {
+    "text": "2. 质量问题退货\n商品存在破损、功能故障、与描述严重不符的，买家可申请质量问题退货。",
+    "chunk_id": "售后规则手册.txt-semantic-005",
+    "source": "售后规则手册.txt",
+    "strategy": "semantic",
+    "meta": {
+      "paragraph_count": 1
+    }
+  },
+  {
+    "text": "质量问题的退货运费由卖家承担，需买家提供照片或视频凭证。",
+    "chunk_id": "售后规则手册.txt-semantic-006",
+    "source": "售后规则手册.txt",
+    "strategy": "semantic",
+    "meta": {
+      "paragraph_count": 1
+    }
+  },
+  {
+    "text": "审核时效：客服应在24小时内完成审核，超时系统自动通过。",
+    "chunk_id": "售后规则手册.txt-semantic-007",
+    "source": "售后规则手册.txt",
+    "strategy": "semantic",
+    "meta": {
+      "paragraph_count": 1
+    }
+  },
+  {
+    "text": "退款时效：仓库签收后48小时内退款到账，具体到账时间以支付渠道为准。",
+    "chunk_id": "售后规则手册.txt-semantic-008",
+    "source": "售后规则手册.txt",
+    "strategy": "semantic",
+    "meta": {
+      "paragraph_count": 1
+    }
+  },
+  {
+    "text": "二、换货政策\n1. 同款换货\n尺码、颜色不合适可申请同款换货，需在签收后7天内提出。",
+    "chunk_id": "售后规则手册.txt-semantic-009",
+    "source": "售后规则手册.txt",
+    "strategy": "semantic",
+    "meta": {
+      "paragraph_count": 1
+    }
+  },
+  {
+    "text": "换货运费：因尺码/颜色选择问题产生的换货运费由买家承担；发错货由卖家承担。",
+    "chunk_id": "售后规则手册.txt-semantic-010",
+    "source": "售后规则手册.txt",
+    "strategy": "semantic",
+    "meta": {
+      "paragraph_count": 1
+    }
+  },
+  {
+    "text": "操作流程：申请换货 → 客服确认库存 → 买家寄回 → 仓库发出新货 → 物流跟踪。",
+    "chunk_id": "售后规则手册.txt-semantic-011",
+    "source": "售后规则手册.txt",
+    "strategy": "semantic",
+    "meta": {
+      "paragraph_count": 1
+    }
+  },
+  {
+    "text": "2. 维修换货\n商品在质保期内出现非人为损坏，可申请免费维修或更换全新商品。",
+    "chunk_id": "售后规则手册.txt-semantic-012",
+    "source": "售后规则手册.txt",
+    "strategy": "semantic",
+    "meta": {
+      "paragraph_count": 1
+    }
+  },
+  {
+    "text": "质保期：家电类12个月，服饰类3个月，数码类6个月（以商品的质保卡为准）。",
+    "chunk_id": "售后规则手册.txt-semantic-013",
+    "source": "售后规则手册.txt",
+    "strategy": "semantic",
+    "meta": {
+      "paragraph_count": 1
+    }
+  },
+  {
+    "text": "三、退款规则\n1. 退款时效\n原路退款：1-7个工作日到账，具体取决于支付渠道。",
+    "chunk_id": "售后规则手册.txt-semantic-014",
+    "source": "售后规则手册.txt",
+    "strategy": "semantic",
+    "meta": {
+      "paragraph_count": 1
+    }
+  },
+  {
+    "text": "店铺余额退款：实时到账，但需买家主动申请。",
+    "chunk_id": "售后规则手册.txt-semantic-015",
+    "source": "售后规则手册.txt",
+    "strategy": "semantic",
+    "meta": {
+      "paragraph_count": 1
+    }
+  },
+  {
+    "text": "红包/优惠券抵扣部分不予现金退款，原路退回账户。",
+    "chunk_id": "售后规则手册.txt-semantic-016",
+    "source": "售后规则手册.txt",
+    "strategy": "semantic",
+    "meta": {
+      "paragraph_count": 1
+    }
+  },
+  {
+    "text": "2. 部分退款\n商品缺件、少件时可申请部分退款，需提供开箱视频作为凭证。",
+    "chunk_id": "售后规则手册.txt-semantic-017",
+    "source": "售后规则手册.txt",
+    "strategy": "semantic",
+    "meta": {
+      "paragraph_count": 1
+    }
+  },
+  {
+    "text": "部分退款金额 = 实付金额 - 已收到商品的价值（按售价折算）。",
+    "chunk_id": "售后规则手册.txt-semantic-018",
+    "source": "售后规则手册.txt",
+    "strategy": "semantic",
+    "meta": {
+      "paragraph_count": 1
+    }
+  },
+  {
+    "text": "四、特殊情况处理\n1. 物流丢件\n买家反馈未收到货且物流显示已签收的，客服需在24小时内联系物流公司核实。",
+    "chunk_id": "售后规则手册.txt-semantic-019",
+    "source": "售后规则手册.txt",
+    "strategy": "semantic",
+    "meta": {
+      "paragraph_count": 1
+    }
+  },
+  {
+    "text": "确认丢件后，优先补发商品；买家不同意补发的，全额退款。",
+    "chunk_id": "售后规则手册.txt-semantic-020",
+    "source": "售后规则手册.txt",
+    "strategy": "semantic",
+    "meta": {
+      "paragraph_count": 1
+    }
+  },
+  {
+    "text": "2. 已使用商品\n已使用但存在质量问题的商品，需根据实际情况判断：影响二次销售的按比例退款，不影响的可全额退款。",
+    "chunk_id": "售后规则手册.txt-semantic-021",
+    "source": "售后规则手册.txt",
+    "strategy": "semantic",
+    "meta": {
+      "paragraph_count": 1
+    }
+  },
+  {
+    "text": "3. 超期申请\n超过七天无理由退货期限的申请，客服有权拒绝，但需礼貌说明原因并提供替代方案（如优惠券补偿）。",
+    "chunk_id": "售后规则手册.txt-semantic-022",
+    "source": "售后规则手册.txt",
+    "strategy": "semantic",
+    "meta": {
+      "paragraph_count": 1
+    }
+  },
+  {
+    "text": "五、客服话术规范\n1. 道歉话术\n标准话术：\"非常抱歉给您带来不好的购物体验，我们立即为您核实处理。\"\n禁止话术：不得使用\"这不是我们的问题\"\"你自己弄坏的\"等推诿表述。",
+    "chunk_id": "售后规则手册.txt-semantic-023",
+    "source": "售后规则手册.txt",
+    "strategy": "semantic",
+    "meta": {
+      "paragraph_count": 1
+    }
+  },
+  {
+    "text": "2. 补偿话术\n标准话术：\"为表达歉意，我们为您申请了XX元优惠券，请查收。\"\n补偿标准：一般问题5-10元，严重影响体验20-50元，需店长审批。",
+    "chunk_id": "售后规则手册.txt-semantic-024",
+    "source": "售后规则手册.txt",
+    "strategy": "semantic",
+    "meta": {
+      "paragraph_count": 1
+    }
+  }
+]

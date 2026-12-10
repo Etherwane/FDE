@@ -1,0 +1,83 @@
+[
+  {
+    "strategy": "fixed",
+    "count": 15,
+    "avg_len": 93.3,
+    "min_len": 11,
+    "max_len": 100,
+    "natural_end_rate": 13.3,
+    "source": "售后规则手册.txt"
+  },
+  {
+    "strategy": "heading",
+    "count": 17,
+    "avg_len": 64.9,
+    "min_len": 6,
+    "max_len": 186,
+    "natural_end_rate": 64.7,
+    "source": "售后规则手册.txt"
+  },
+  {
+    "strategy": "semantic",
+    "count": 25,
+    "avg_len": 43.8,
+    "min_len": 21,
+    "max_len": 85,
+    "natural_end_rate": 96.0,
+    "source": "售后规则手册.txt"
+  },
+  {
+    "strategy": "fixed",
+    "count": 6,
+    "avg_len": 96.0,
+    "min_len": 76,
+    "max_len": 100,
+    "natural_end_rate": 16.7,
+    "source": "客服聊天记录.md"
+  },
+  {
+    "strategy": "heading",
+    "count": 2,
+    "avg_len": 242.5,
+    "min_len": 185,
+    "max_len": 300,
+    "natural_end_rate": 50.0,
+    "source": "客服聊天记录.md"
+  },
+  {
+    "strategy": "semantic",
+    "count": 7,
+    "avg_len": 66.3,
+    "min_len": 13,
+    "max_len": 105,
+    "natural_end_rate": 28.6,
+    "source": "客服聊天记录.md"
+  },
+  {
+    "strategy": "fixed",
+    "count": 7,
+    "avg_len": 96.0,
+    "min_len": 72,
+    "max_len": 100,
+    "natural_end_rate": 0.0,
+    "source": "活动政策表.xlsx"
+  },
+  {
+    "strategy": "heading",
+    "count": 2,
+    "avg_len": 280.5,
+    "min_len": 261,
+    "max_len": 300,
+    "natural_end_rate": 0.0,
+    "source": "活动政策表.xlsx"
+  },
+  {
+    "strategy": "semantic",
+    "count": 1,
+    "avg_len": 552.0,
+    "min_len": 552,
+    "max_len": 552,
+    "natural_end_rate": 0.0,
+    "source": "活动政策表.xlsx"
+  }
+]
